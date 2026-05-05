@@ -20,11 +20,11 @@
   height: 50px;
   background-color: var(--tertiary);
   color: var(--on-primary);
-  border-radius: 50%;
+  border-radius: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 4px 15px rgba(111, 154, 91, 0.3);
+  box-shadow: none;
   cursor: pointer;
   border: none;
   transition: all 0.2s ease;
@@ -33,6 +33,16 @@
 .btn-scroll-top:hover {
   background-color: var(--primary);
   transform: scale(1.1);
+}
+
+.scroll-to-top.over-footer .btn-scroll-top {
+  background-color: var(--on-primary);
+  color: var(--primary);
+}
+
+.scroll-to-top.over-footer .btn-scroll-top:hover {
+  background-color: var(--tertiary);
+  color: var(--on-primary);
 }
 
 @media (max-width: 768px) {

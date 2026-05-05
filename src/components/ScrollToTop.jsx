@@ -4,6 +4,7 @@ import './ScrollToTop.css';
 
 const ScrollToTop = () => {
   const [isVisible, setIsVisible] = useState(false);
+  const [isOverFooter, setIsOverFooter] = useState(false);
 
   useEffect(() => {
     const toggleVisibility = () => {
@@ -15,7 +16,22 @@ const ScrollToTop = () => {
     };
 
     window.addEventListener('scroll', toggleVisibility);
-    return () => window.removeEventListener('scroll', toggleVisibility);
+
+    // Observer to detect footer
+    const footer = document.querySelector('footer');
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsOverFooter(entry.isIntersecting);
+      },
+      { threshold: 0.1 }
+    );
+
+    if (footer) observer.observe(footer);
+
+    return () => {
+      window.removeEventListener('scroll', toggleVisibility);
+      if (footer) observer.unobserve(footer);
+    };
   }, []);
 
   const scrollToTop = () => {
@@ -26,7 +42,7 @@ const ScrollToTop = () => {
   };
 
   return (
-    <div className={`scroll-to-top ${isVisible ? 'visible' : ''}`} onClick={scrollToTop}>
+    <div className={`scroll-to-top ${isVisible ? 'visible' : ''} ${isOverFooter ? 'over-footer' : ''}`} onClick={scrollToTop}>
       <button className="btn-scroll-top" aria-label="Scroll to top">
         <ChevronUp size={24} />
       </button>
