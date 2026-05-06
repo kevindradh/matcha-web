@@ -9,18 +9,20 @@ const MenuPreview = () => {
   return (
     <section id="menu-preview" className="menu-preview">
       <div className="container">
-        <div className="section-header">
+        <div className="section-header" data-aos="fade-up">
           <p className="label">Specially Crafted</p>
           <h2 className="section-title">Featured <span className="text-accent">Menu</span></h2>
         </div>
         
         <div className="menu-grid">
-          {featuredMenu.map(item => (
-            <MenuCard key={item.id} item={item} variant="featured" />
+          {featuredMenu.map((item, index) => (
+            <div key={item.id} data-aos="fade-up" data-aos-delay={index * 100}>
+              <MenuCard item={item} variant="featured" />
+            </div>
           ))}
         </div>
 
-        <div className="section-footer">
+        <div className="section-footer" data-aos="fade-up">
           <Link to="/menu" className="btn-outline">Lihat Semua Menu</Link>
         </div>
       </div>

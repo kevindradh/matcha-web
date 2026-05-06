@@ -18,7 +18,13 @@ const Gallery = () => {
             <div key={item.id} className={`gallery-item ${item.gridClass}`}>
               <div className="gallery-image-wrapper">
                 <div className="gallery-placeholder"></div>
-                {/* <img src={item.src} alt={item.alt} className="gallery-img" /> */}
+                <img 
+                  src={item.src} 
+                  alt={item.alt} 
+                  className="gallery-img" 
+                  loading="lazy" 
+                  decoding="async" 
+                />
                 <div className="gallery-overlay">
                   <span className="gallery-category label">{item.category}</span>
                   <p className="gallery-caption">{item.alt}</p>

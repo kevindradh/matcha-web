@@ -5,7 +5,7 @@ const Hero = () => {
   return (
     <section id="hero" className="hero">
       <div className="container hero-container">
-        <div className="hero-content">
+        <div className="hero-content" data-aos="fade-right">
           <p className="label hero-label">Authentic Japanese Taste</p>
           <h1 className="display hero-title">Experience the Art of <span className="text-accent">Matcha</span></h1>
           <p className="hero-description">
@@ -17,7 +17,7 @@ const Hero = () => {
             <a href="#contact" className="btn-outline">Hubungi Kami</a>
           </div>
         </div>
-        <div className="hero-visual">
+        <div className="hero-visual" data-aos="fade-left" data-aos-delay="200">
           <div className="hero-image-placeholder">
             {/* Image will be placed here */}
           </div>

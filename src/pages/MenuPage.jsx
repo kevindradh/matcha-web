@@ -35,16 +35,18 @@ const MenuPage = () => {
               <input 
                 type="text" 
                 placeholder="Cari menu favoritmu..." 
+                aria-label="Cari menu"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
             
-            <div className="category-filters">
+            <div className="category-filters" role="group" aria-label="Filter menu berdasarkan kategori">
               {categories.map(category => (
                 <button 
                   key={category}
                   className={`filter-btn ${activeCategory === category ? 'active' : ''}`}
+                  aria-pressed={activeCategory === category}
                   onClick={() => setActiveCategory(category)}
                 >
                   {category}

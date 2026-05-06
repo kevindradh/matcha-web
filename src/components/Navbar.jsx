@@ -58,7 +58,7 @@ const Navbar = () => {
   return (
     <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
       <div className="container navbar-container">
-        <Link to="/" className="navbar-logo">
+        <Link to="/" className="navbar-logo" aria-label="Matcha Cafe Home">
           <span className="logo-text">Matcha</span>
           <span className="logo-subtext">Cafe</span>
         </Link>
@@ -79,7 +79,12 @@ const Navbar = () => {
           <Link to="/menu" className="btn-primary-sm" onClick={() => setIsMenuOpen(false)}>Daftar Menu</Link>
         </div>
 
-        <button className={`hamburger ${isMenuOpen ? 'active' : ''}`} onClick={toggleMenu}>
+        <button 
+          className={`hamburger ${isMenuOpen ? 'active' : ''}`} 
+          onClick={toggleMenu}
+          aria-label="Toggle navigation menu"
+          aria-expanded={isMenuOpen}
+        >
           <span></span>
           <span></span>
           <span></span>
