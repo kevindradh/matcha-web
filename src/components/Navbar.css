@@ -3,7 +3,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  z-index: 1000;
+  z-index: 9999;
   padding: 24px 0;
   transition: all 0.3s ease;
   background-color: transparent;
@@ -13,7 +13,7 @@
   padding: 16px 0;
   background-color: rgba(236, 232, 219, 0.95);
   backdrop-filter: blur(10px);
-  box-shadow: 0 4px 20px rgba(43, 58, 46, 0.05);
+  box-shadow: 0 4px 20px rgba(43, 58, 46, 0.08);
 }
 
 .navbar-container {
@@ -97,10 +97,16 @@
 .hamburger {
   display: none;
   flex-direction: column;
+  justify-content: center;
   gap: 6px;
   background: none;
   border: none;
   cursor: pointer;
+  width: 40px;
+  height: 40px;
+  padding: 8px;
+  position: relative;
+  z-index: 10001;
 }
 
 .hamburger span {
@@ -108,12 +114,12 @@
   height: 2px;
   background-color: var(--primary);
   transition: all 0.3s ease;
+  display: block;
 }
 
 @media (max-width: 992px) {
   .hamburger {
     display: flex;
-    z-index: 1001;
   }
 
   .navbar-links {
@@ -126,7 +132,8 @@
     flex-direction: column;
     justify-content: center;
     transition: all 0.5s ease;
-    box-shadow: -10px 0 30px rgba(0,0,0,0.05);
+    box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+    z-index: 10000;
   }
 
   .navbar-links.open {
